@@ -1,0 +1,53 @@
+ Program
+   BeforeStart
+     Script: tool_cal.script
+     zero_ftsensor()
+     x≔0
+     y≔0
+     z≔0.2
+     rx≔d2r(0)
+     ry≔d2r(0)
+     force_0≔p[0,0,0,0,0,0]
+     var_1≔0
+     value_mm≔0.2
+     value_deg≔0.2
+     force_trigger≔ False 
+     sen≔1
+     MoveJ
+       Waypoint_1
+   Robot Program
+     force_trigger≔ True 
+     Loop force_0[2]>-40
+       tool_move(x,y,z,0,0,0)
+       If force_0[0]>sen
+         x≔value_mm
+         ry≔d2r(value_deg)
+         tool_move(x,y,z,rx,ry,0)
+       ElseIf force_0[0]<-sen
+         x≔-value_mm
+         ry≔d2r(-value_deg)
+         tool_move(x,y,z,rx,ry,0)
+       Else
+         x≔0
+         ry≔0
+       var_1≔var_1+1
+       If force_0[1]>sen
+         y≔value_mm
+         rx≔d2r(-value_deg)
+         tool_move(x,y,z,rx,ry,0)
+       ElseIf force_0[1]<-sen
+         y≔-value_mm
+         rx≔d2r(value_deg)
+         tool_move(x,y,z,rx,ry,0)
+       Else
+         y≔0
+         rx≔0
+   Event force_trigger
+     force_torque≔get_tcp_force()
+     force_B≔p[force_torque[0],force_torque[1],force_torque[2],0,0,0]
+     torque_B≔p[force_torque[3],force_torque[4],force_torque[5],0,0,0]
+     tcp≔get_actual_tcp_pose()
+     rotation_BT≔p[0,0,0,tcp[3],tcp[4],tcp[5]]
+     force_0≔pose_trans(pose_inv(rotation_BT), force_B)
+     torque_T≔pose_trans(pose_inv(rotation_BT), torque_B)
+     Wait: 0.01

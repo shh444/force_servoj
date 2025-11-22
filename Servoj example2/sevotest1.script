@@ -1,0 +1,346 @@
+def sevotest1():
+  step_count_28945081_11dd_4700_b692_cd20f56f020d = 0.0
+  thread Step_Counter_Thread_8fa54ea2_4c62_4328_a550_80802ab9c23e():
+    while (True):
+      step_count_28945081_11dd_4700_b692_cd20f56f020d = step_count_28945081_11dd_4700_b692_cd20f56f020d + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_8fa54ea2_4c62_4328_a550_80802ab9c23e()
+  set_tool_communication(False, 115200, 0, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(24)
+  set_safety_mode_transition_hardness(1)
+  set_gravity([0.0, 0.0, 9.82])
+  set_tcp(p[0.0,0.0,0.0,0.0,0.0,0.0])
+  set_payload(0.0)
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 0)
+  set_tool_analog_input_domain(1, 0)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_runstate_standard_digital_output_to_value(0, 5)
+  global Line_1=p[-0.11018733347367837,-0.29176218183316865,0.10703724374701093,-2.1967782284061017,-2.2384519046825364,-0.007728852642723514]
+  global Point_1=p[0.36414780329305574,-0.05889593907419524,0.09397147777925177,2.4437214972149457,1.974228645556483,6.194257653621479E-5]
+  global plane23=p[0.17834543997325386,-0.3597331766927645,0.010766338738968984,-0.01888818963566019,-0.004380580774666777,0.5442885399230998]
+  global ur2=p[0.23362240767779036,-0.3964951319108476,0.016081728161147835,0.13033952023562959,-4.549495621401536E-5,3.396613580451566E-4]
+  global ur4_2=p[0.2542366574289459,-0.39666904497050925,0.0035572163173894222,-1.661233794836697E-4,0.0011919795915311926,5.65466331595E-4]
+  global ur_1=p[0.22921220945006976,-0.39602032221011724,0.01830553835515014,-4.4891016482433274E-4,2.3315968404103753E-4,2.5044514888435565E-4]
+  encoder_enable_pulse_decode(0, 4, 8, 0)
+  def start_conveyor_tracking0():
+    track_conveyor_linear(pose_sub(p[0.03532355579653883,-0.28902739442673614,0.10701264551132636,-2.8841610042128387,-1.2398727077066938,-0.02166810316131577], p[-0.11018733347367837,-0.29176218183316865,0.10703724374701093,-2.8840941569726173,-1.240040438963229,-0.021730069284816102]), 9700, 0)
+  end
+  # begin: URCap Installation Node
+  #   Source: RG - On Robot, 1.10.1, OnRobot A/S
+  #   Type: RG Configuration
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0,1)
+  set_tool_digital_output_mode(1,1)
+  global measure_width=0
+  global grip_detected=False
+  global lost_grip=False
+  global zsysx=0
+  global zsysy=0
+  global zsysz=0.06935
+  global zsysm=0.7415
+  global zmasx=0
+  global zmasy=-0
+  global zmasz=0.18659
+  global zslax=0
+  global zslay=0
+  global zslaz=0
+  global zmasm=0
+  global zslam=0
+  global zslatcp=p[0,0,0,0,0,0]
+  global zmastcp=p[0,0,0.18659,0,-0,-3.14159]
+  thread lost_grip_thread():
+  while True:
+  set_tool_voltage(24)
+  	if True ==get_digital_in(9):
+  		sleep(0.024)
+  		if True == grip_detected:
+  			if False == get_digital_in(8):
+  				grip_detected=False
+  				lost_grip=True
+  			end
+  		end
+  	set_tool_analog_input_domain(0, 1)
+  	set_tool_analog_input_domain(1, 1)
+  	zscale = (get_analog_in(2)-0.026)/2.5900013
+  	zangle = zscale*1.57079633+-0.08726646
+  	zwidth = 5.0+110*sin(zangle)
+  	global measure_width = (floor(zwidth*10))/10-9.2
+  	end
+  	sync()
+  end
+  end
+  lg_thr = run lost_grip_thread()
+  def RG2(target_width=110, target_force=40, payload=0.0, set_payload=False, depth_compensation=False, slave=False):
+  	set_tcp(p[0,0,0.18659,0,-0,-3.14159])
+  	grip_detected=False
+  	if slave:
+  		slave_grip_detected=False
+  	else:
+  		master_grip_detected=False
+  	end
+  	timeout = 0
+  	timeout_limit = 3000000
+  	while get_digital_in(9) == False:
+  	  if timeout > timeout_limit:
+  	    break
+  	  end
+  	  timeout = timeout+1
+  	  sync()
+  	end
+  	def bit(input):
+  	  msb=65536
+  	  local i=0
+  	  local output=0
+  	  while i<17:
+  	    set_digital_out(8,True)
+  	    if input>=msb:
+  	      input=input-msb
+  	      set_digital_out(9,False)
+  	    else:
+  	      set_digital_out(9,True)
+  	    end
+  	    if get_digital_in(8):
+  	      out=1
+  	    end
+  	    sync()
+  	    set_digital_out(8,False)
+  	    sync()
+  	    input=input*2
+  	    output=output*2
+  	    i=i+1
+  	  end
+  	  return output
+  	end
+  	target_width=target_width+9.2
+  	if target_force>40:
+  	target_force=40
+  	end
+  	if target_force<3:
+  	target_force=3
+  	end
+  	if target_width>110:
+  	target_width=110
+  	end
+  	if target_width<0:
+  	target_width=0
+  	end
+  	rg_data=floor(target_width)*4
+  	rg_data=rg_data+floor(target_force/2)*4*111
+  	rg_data=rg_data+32768
+  	if slave:
+  	rg_data=rg_data+16384
+  	end
+  	bit(rg_data)
+  	if slave==False:
+  	t_w_rg=pose_trans(get_actual_tool_flange_pose(), zmastcp)
+  	end
+  	if slave:
+  	t_w_rg=pose_trans(get_actual_tool_flange_pose(), zslatcp)
+  	end
+  	t_rg_w=pose_inv(t_w_rg)
+  	if depth_compensation:
+  	finger_length = 55.0/1000
+  	finger_heigth_disp = 5.0/1000
+  	center_displacement = 7.5/1000
+  
+  	start_pose = get_forward_kin()
+  	set_analog_inputrange(2, 1)
+  	zscale = (get_analog_in(2)-0.026)/2.5900013
+  	zangle = zscale*1.57079633+-0.08726646
+  	zwidth = 5.0+110*sin(zangle)
+  
+  	start_depth = cos(zangle)*finger_length
+  
+  	sleep(0.016)
+  	timeout = 0
+  	while get_digital_in(9) == True:
+  	  timeout=timeout+1
+  	  sleep(0.008)
+  	  if timeout > 20:
+  	    break
+  	  end
+  	end
+  	timeout = 0
+  	timeout_limit = 750000
+  	compensation_depth = 0
+  	while get_digital_in(9) == False:
+  	  zscale = (get_analog_in(2)-0.026)/2.5900013
+  	  zangle = zscale*1.57079633+-0.08726646
+  	  zwidth = 5.0+110*sin(zangle)
+  	  measure_depth = cos(zangle)*finger_length
+  	  compensation_depth = (measure_depth - start_depth)
+  	  target_pose =pose_add(start_pose,pose_trans(pose_trans(t_w_rg, p[0,0,-compensation_depth,0,0,0]),t_rg_w))
+  
+  	  if timeout > timeout_limit:
+  	    break
+  	  end
+  	  timeout=timeout+1
+  	#  servoj(get_inverse_kin(target_pose), t=0.008, lookahead_time=0.033, gain=1500)
+  	#  textmsg(point_dist(target_pose, get_forward_kin()))
+  	#end
+  	#textmsg("end gripper move!!!!!")
+  	#nspeedthr = 0.001
+  	#nspeed = norm(get_actual_tcp_speed())
+  	#while nspeed > nspeedthr:
+  	#  servoj(get_inverse_kin(target_pose), t=0.008, lookahead_time=0.033, gain=1500)
+  	#  nspeed = norm(get_actual_tcp_speed())
+  	#  textmsg(point_dist(target_pose, get_forward_kin()))
+  	#end
+  	servoj(get_inverse_kin(target_pose),0,0,0.008,0.01,2000)
+  	if point_dist(target_pose, get_forward_kin()) > 0.005:
+  	popup("Lower grasping force or max width",title="RG-lag threshold exceeded", warning=False, error=False, blocking=False)
+  	end
+  	end
+  	act_comp_pose = p[0,0,0,0,0,0]
+  	while norm(act_comp_pose) < norm(compensation_depth)-0.0002:
+  	servoj(get_inverse_kin(target_pose),0,0,0.008,0.01,2000)
+  	act_comp_pose = pose_trans(pose_inv(start_pose),get_forward_kin())
+  	end
+  	stopj(2)
+  	end
+  	if depth_compensation==False:
+  	timeout = 0
+  	timeout_count=20*0.008/0.002
+  	while get_digital_in(9) == True:
+  	  timeout = timeout+1
+  	  sync()
+  	  if timeout > timeout_count:
+  	    break
+  	  end
+  	end
+  	timeout = 0
+  	timeout_limit = 3000000
+  	while get_digital_in(9) == False:
+  	  timeout = timeout+1
+  	  sync()
+  	  if timeout > timeout_limit:
+  	    break
+  	  end
+  	end
+  	end
+  	sleep(0.024)
+  	if set_payload:
+  	if slave:
+  	if get_analog_in(3)/0.5180003 < 1.42:
+  	zslam=0
+  	else:
+  	zslam=payload
+  	end
+  	else:
+  	if get_digital_in(8) == False:
+  	zmasm=0
+  	else:
+  	zmasm=payload
+  	end
+  	end
+  	zload=zmasm+zslam+zsysm
+  	set_payload(zload,[(zsysx*zsysm+zmasx*zmasm+zslax*zslam)/zload,(zsysy*zsysm+zmasy*zmasm+zslay*zslam)/zload,(zsysz*zsysm+zmasz*zmasm+zslaz*zslam)/zload])
+  	end
+  	master_grip_detected=False
+  	master_lost_grip=False
+  	slave_grip_detected=False
+  	slave_lost_grip=False
+  	if True == get_digital_in(8):
+  		master_grip_detected=True
+  	end
+  	if get_analog_in(3)/0.5180003>1.97:
+  		slave_grip_detected=True
+  	end
+  	grip_detected=False
+  	lost_grip=False
+  	if True == get_digital_in(8):
+  		grip_detected=True
+  	end
+  	zscale = (get_analog_in(2)-0.026)/2.5900013
+  	zangle = zscale*1.57079633+-0.08726646
+  	zwidth = 5.0+110*sin(zangle)
+  	global measure_width = (floor(zwidth*10))/10-9.2
+  	if slave:
+  	slave_measure_width=measure_width
+  	else:
+  	master_measure_width=measure_width
+  	end
+  	return grip_detected
+  end
+  set_tool_voltage(24)
+  set_tcp(p[0,0,0.18659,0,-0,-3.14159])
+  # end: URCap Installation Node
+  global Waypoint_1_p=p[-.070808160519, -.342889582583, -.009028189007, 2.775231222653, 1.472278618853, .000010186641]
+  global Waypoint_1_q=[0.981220006942749, -1.3143628400615235, 1.8995803038226526, -2.15703882793569, -1.566721264516012, 4.722376346588135]
+  global Waypoint_2_p=p[.129181375107, -.342893906487, -.009009289038, 2.775281780448, 1.472211742172, -.000091306217]
+  global Waypoint_2_q=[1.5630877017974854, -1.251488522892334, 1.8123534361468714, -2.1327129803099574, -1.5668414274798792, 5.3043036460876465]
+  global Waypoint_3_p=p[.129183167081, -.442897240211, -.009009282546, 2.775258229688, 1.472194635231, -.000032601789]
+  global Waypoint_3_q=[1.5643565654754639, -0.8783114713481446, 1.2108386198626917, -1.9043790302672328, -1.5670927206622522, 5.305069923400879]
+  $ 1 "BeforeStart"
+  $ 2 "pose_array≔[Waypoint_1,Waypoint_2,Waypoint_3]"
+  global pose_array=[Waypoint_1_p,Waypoint_2_p,Waypoint_3_p]
+  $ 3 "bp≔0"
+  global bp=0
+  $ 4 "ap≔1"
+  global ap=1
+  $ 5 "dis_per≔0"
+  global dis_per=0
+  $ 6 "cp≔get_actual_tcp_pose()"
+  global cp= get_actual_tcp_pose ()
+  $ 7 "MoveL"
+  $ 8 "cp" "breakAfter"
+  movel(cp, a=1.2, v=0.25)
+  $ 9 "MoveJ"
+  $ 10 "Waypoint_1" "breakAfter"
+  movej(get_inverse_kin(Waypoint_1_p, qnear=Waypoint_1_q), a=1.3962634015954636, v=1.0471975511965976)
+  $ 20 "Thread_1"
+  thread Thread_1():
+    while (True):
+      $ 22 "If dis_per>1.04"
+      if (dis_per>1.04):
+        $ 23 "dis_per≔0"
+        global dis_per=0
+        $ 24 "bp≔bp+1"
+        global bp=bp+1
+        $ 25 "ap≔ap+1"
+        global ap=ap+1
+        $ 26 "If bp≟3"
+        if (bp == 3):
+          $ 27 "bp≔0"
+          global bp=0
+        end
+        $ 28 "If ap≟3"
+        if (ap == 3):
+          $ 29 "ap≔0"
+          global ap=0
+        end
+      end
+      $ 30 "sync()"
+      sync()
+    end
+  end
+  threadId_Thread_1 = run Thread_1()
+  while (True):
+    $ 11 "Robot Program"
+    $ 12 "MoveL"
+    $ 13 "Waypoint_1" "breakAfter"
+    movel(Waypoint_1_p, a=0.3, v=0.1)
+    $ 14 "Waypoint_2" "breakAfter"
+    movel(Waypoint_2_p, a=0.3, v=0.1)
+    $ 15 "Waypoint_3" "breakAfter"
+    movel(Waypoint_3_p, a=0.3, v=0.1)
+    $ 16 "Waypoint_1" "breakAfter"
+    movel(Waypoint_1_p, a=0.3, v=0.1)
+    $ 17 "Loop"
+    while (True):
+      $ 18 "servoj(get_inverse_kin(interpolate_pose(pose_array[bp], pose_array[ap], dis_per)),0,0,0.002,0.1,300)"
+      servoj( get_inverse_kin ( interpolate_pose (pose_array[bp], pose_array[ap], dis_per)),0,0,0.002,0.1,300)
+      $ 19 "dis_per≔dis_per+0.001"
+      global dis_per=dis_per+0.001
+    end
+  end
+end

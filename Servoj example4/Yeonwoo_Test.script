@@ -1,0 +1,204 @@
+def Yeonwoo_Test():
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_tcp(p[0.0,0.0,0.0,0.0,0.0,0.0])
+  set_payload(0.0)
+  set_tool_communication(False, 115200, 0, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(0)
+  set_gravity([0.0, 0.0, 9.82])
+  set_safety_mode_transition_hardness(1)
+  step_count_7f10dd5f_d102_45ad_8496_2ef2f23a0d1a = 0
+  thread Step_Counter_Thread_761fa4db_4977_4c71_a937_e290e62726d3():
+    while (True):
+      step_count_7f10dd5f_d102_45ad_8496_2ef2f23a0d1a = step_count_7f10dd5f_d102_45ad_8496_2ef2f23a0d1a + 1
+      sync()
+    end
+  end
+  run Step_Counter_Thread_761fa4db_4977_4c71_a937_e290e62726d3()
+  global timer_1=0
+  global timer_2=0
+  global Waypoint_1_p=p[-.136998825108, -.271531055404, .143083178344, -.002829933152, 3.141591353184, -.000000000000]
+  global Waypoint_1_q=[-1.5925867313637028, -1.7524739117932846, -2.211377777955171, -0.7485372909092707, 1.5707963476577917, -0.02359199602144635]
+  global Waypoint_2_p=p[-.136998825108, -.271531055404, .143083178344, -.002829933149, 3.141591349191, -.000000000000]
+  global Waypoint_2_q=[-1.5925867342921762, -1.7524739131310234, -2.211377776095226, -0.7485372916295283, 1.5707963563844434, -0.02359199894992159]
+  global timer_2_is_counting=False
+  global timer_1_is_counting=False
+  thread Timer_Thread():
+    while (True):
+      if (timer_2_is_counting):
+        timer_2 = timer_2 + get_steptime()
+      end
+      if (timer_1_is_counting):
+        timer_1 = timer_1 + get_steptime()
+      end
+      sync()
+    end
+  end
+  run Timer_Thread()
+  $ 1 "BeforeStart"
+  $ 2 "Script: Feature.script"
+  Dummy_num = 0
+  Dummy_Joint =p[0,0,0,0,0,0]
+  Sensor_In = [Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num]
+  Jt_Pose = [Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint]
+  
+  def feature_offset(fun_pose,fun_offset,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+    fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+    fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+    fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+    fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+    fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+    fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+    result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+    return result_cal
+  end
+  
+  def get_feature_pose(fun_pose,fun_plane=p[0,0,0,0,0,0]):
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    return fun_p_feature
+  end
+  
+  def feature_tool_offset(fun_pose,fun_offset):
+    fun_pose_p = p[fun_pose[0],fun_pose[1],fun_pose[2],0,0,0]
+    fun_pose_rot = p[0,0,0,fun_pose[3],fun_pose[4],fun_pose[5]]
+    fun_plane = pose_trans((fun_pose_rot),fun_pose_p)
+    fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+    fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+    fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+    fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+    fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+    fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+    fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+    fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+    result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+    return result_cal
+  end
+  
+  def frame_base2tool(frame_wp):
+    pose_rotvec = p[0,0,0,frame_wp[3],frame_wp[4],frame_wp[5]]
+    pose_p_base = p[frame_wp[0],frame_wp[1],frame_wp[2],0,0,0]
+    p_tool=pose_trans(pose_inv(pose_rotvec),pose_p_base)
+    return p_tool
+  end
+  
+  def tool_move(x_mm,y_mm,z_mm,rx,ry,rz):
+    get_cp=get_actual_tcp_pose()
+    target_pose = feature_tool_offset(get_cp,p[x_mm/1000,y_mm/1000,z_mm/1000,d2r(rx),d2r(ry),d2r(rz)])
+    servoj(get_inverse_kin(target_pose),0,0,0.02,0.15,200)
+  end
+  
+  def base_move(x_mm,y_mm,z_mm,rx,ry,rz):
+    get_cp=get_actual_tcp_pose()
+    target_pose = feature_offset(get_cp,p[x_mm/1000,y_mm/1000,z_mm/1000,d2r(rx),d2r(ry),d2r(rz)])
+    servoj(get_inverse_kin(target_pose),0,0,0.02,0.15,200)
+  end
+  
+  def joint_add(fun_pose,fun_offset):
+    fun_j_pose = get_inverse_kin(fun_pose)
+    cont_var=0
+    while(cont_var<6):
+      fun_j_pose[cont_var] = fun_j_pose[cont_var] +fun_offset[cont_var]
+      cont_var = cont_var +1
+    end
+    return fun_j_pose
+  end
+  
+  def joint_cal(fun_pose,finish_var):
+    fun_j_pose = get_inverse_kin(fun_pose)
+    org_FJ = fun_j_pose[5]
+    te_deg = 360/finish_var
+    cont_var=0
+    while(cont_var<finish_var+1):
+      fun_j_pose[5] = org_FJ + d2r(te_deg*(cont_var+1))
+      Jt_Pose[cont_var] = get_forward_kin(fun_j_pose)
+      Jt_Pose[cont_var] = pose_trans(Jt_Pose[cont_var],p[Sensor_In[cont_var]/10,0,0,0,0,0])
+      cont_var = cont_var +1
+    end
+  end
+  $ 3 "count_var≔9999"
+  global count_var=9999
+  $ 4 "count_sensor≔0"
+  global count_sensor=0
+  $ 5 "event_trigger≔ False "
+  global event_trigger=  False  
+  $ 6 "tolerlance_t≔0.05"
+  global tolerlance_t=0.05
+  thread EventThread():
+    while (True):
+      if (event_trigger):
+        $ 35 "Sensor_In[count_sensor] = analog_in[0]"
+        Sensor_In[count_sensor] = get_standard_analog_in(0)
+        $ 36 "count_sensor≔count_sensor+1"
+        global count_sensor=count_sensor+1
+        $ 37 "Wait: 0.04"
+        sleep(0.04)
+      end
+      sync()
+    end
+  end
+  eventThread = run EventThread()
+  $ 7 "Robot Program"
+  $ 8 "MoveJ"
+  $ 9 "Waypoint_1" "breakAfter"
+  movej(get_inverse_kin(Waypoint_1_p, qnear=Waypoint_1_q), a=1.3962634015954636, v=1.0471975511965976)
+  $ 10 "offest_val≔[0,0,0,0,0,d2r(360)]"
+  global offest_val=[0,0,0,0,0,d2r(360)]
+  $ 11 "target_pos≔joint_add(Waypoint_1,offest_val)"
+  global target_pos=joint_add(Waypoint_1_p,offest_val)
+  $ 12 "cal_trigger≔0"
+  global cal_trigger=0
+  $ 13 "timer_1: Start"
+  timer_1_is_counting = True
+  $ 14 "Loop count_var>tolerlance_t"
+  while (count_var>tolerlance_t):
+    $ 15 "event_trigger≔ True "
+    global event_trigger=  True  
+    $ 16 "servoj( target_pos,0,0,0.04,0.1,300)"
+    servoj( target_pos,0,0,0.04,0.1,300)
+    $ 17 "count_var≔pose_dist(get_forward_kin(get_target_joint_positions()),get_forward_kin(target_pos))"
+    global count_var=pose_dist(get_forward_kin( get_target_joint_positions ()),get_forward_kin(target_pos))
+  end
+  $ 18 "timer_1: Stop"
+  timer_1_is_counting = False
+  $ 19 "event_trigger≔ False "
+  global event_trigger=  False  
+  $ 20 "cal_finish≔count_sensor"
+  global cal_finish=count_sensor
+  $ 21 "count_sensor≔0"
+  global count_sensor=0
+  $ 22 "count_var≔9999"
+  global count_var=9999
+  $ 23 "MoveJ"
+  $ 24 "Waypoint_2" "breakAfter"
+  movej(get_inverse_kin(Waypoint_2_p, qnear=Waypoint_2_q), a=12.566370614359172, v=6.283185307179586)
+  $ 25 "joint_cal(Waypoint_2,cal_finish)"
+  joint_cal(Waypoint_2_p,cal_finish)
+  $ 26 "timer_2: Start"
+  timer_2_is_counting = True
+  $ 27 "Loop (count_sensor<cal_finish+1) and (count_var>tolerlance_t)"
+  while ((count_sensor<cal_finish+1)  and  (count_var>tolerlance_t)):
+    $ 28 "servoj( get_inverse_kin(Jt_Pose[count_sensor]),0,0,0.04,0.1,300)"
+    servoj(  get_inverse_kin (Jt_Pose[count_sensor]),0,0,0.04,0.1,300)
+    $ 29 "If count_sensor<cal_finish"
+    if (count_sensor<cal_finish):
+      $ 30 "count_var≔pose_dist(get_forward_kin(get_target_joint_positions()),get_forward_kin(target_pos))"
+      global count_var=pose_dist(get_forward_kin( get_target_joint_positions ()),get_forward_kin(target_pos))
+    else:
+      $ 31 "Else" "noBreak"
+      $ 32 "count_sensor≔count_sensor+1"
+      global count_sensor=count_sensor+1
+    end
+  end
+  $ 33 "timer_2: Stop"
+  timer_2_is_counting = False
+end

@@ -1,0 +1,36 @@
+ Program
+   BeforeStart
+     pose_array≔[Waypoint_1,Waypoint_2,Waypoint_3]
+     bp≔0
+     ap≔1
+     dis_per≔0
+     cp≔get_actual_tcp_pose()
+     MoveL
+       cp
+     MoveJ
+       Waypoint_1
+   Robot Program
+     MoveL
+       Waypoint_1
+       Waypoint_2
+       Waypoint_3
+       Waypoint_1
+     Loop
+       servoj(get_inverse_kin(interpolate_pose(pose_array[bp], pose_array[ap], dis_per)),0,0,0.002,0.1,300)
+       dis_per≔dis_per+0.001
+   Thread_1
+     'dis≔pose_dist(get_actual_tcp_pose(), pose_a[ap])'
+     If dis_per>1.04
+       dis_per≔0
+       bp≔bp+1
+       ap≔ap+1
+       If bp≟3
+         bp≔0
+       If ap≟3
+         ap≔0
+     sync()
+   Folder
+     MoveJ
+       Waypoint_1
+       Waypoint_2
+       Waypoint_3

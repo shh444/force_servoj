@@ -1,0 +1,116 @@
+def prx():
+  set_gravity([0.0, 0.0, 9.82])
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 0)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_runstate_standard_digital_outputs([2])
+  set_runstate_standard_digital_output_to_value(2, 1)
+  set_tool_communication(True, 1000000, 2, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(24)
+  set_tcp(p[0.0,0.0,0.2406,0.0,0.0,0.0])
+  set_payload(1.66, [0.01, -0.008, 0.038])
+  step_count_c24463e5_cb14_4505_bb3c_9a7940769d71 = 0.0
+  thread Step_Counter_Thread_91ebdfd7_d492_45a2_a412_15f7e0ee06b2():
+    while (True):
+      step_count_c24463e5_cb14_4505_bb3c_9a7940769d71 = step_count_c24463e5_cb14_4505_bb3c_9a7940769d71 + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_91ebdfd7_d492_45a2_a412_15f7e0ee06b2()
+  set_safety_mode_transition_hardness(1)
+  global i_var_2=p[1163005.25, 1259208.75, -10616.83301, 0, 0, 0]
+  global i_var_1=[4, 1163005263, 1259208703, -10616833, -10682368, -1, -1, -1]
+  # begin: URCap Installation Node
+  #   Source: Remote TCP & Toolpath, 1.2.65.build36, Universal Robots A/S
+  #   Type: Remote TCP & Toolpath
+  # end: URCap Installation Node
+  # begin: URCap Installation Node
+  #   Source: OnRobot, 5.4.1, OnRobot A/S
+  #   Type: OnRobot 설정
+  popup("OnRobot 설정이 올바르지 않습니다.<br>설치 탭의 OnRobot 설정 페이지에서 상태를 확인하십시오.<br>프로그램이 중지됐습니다.", title="OnRobot", error=True, blocking=False)
+  halt
+  # end: URCap Installation Node
+  global wp1_p=p[-.265989838010, .390612647860, .089834001825, -2.197189935422, -2.245324127479, -.000051784479]
+  global wp1_q=[-1.2608187834369105, -1.5841404400267542, 1.9966629187213343, -1.9824043713011683, -1.5688093344317835, -1.2793896834002894]
+  global wp2_p=p[-.265964314077, .312155863884, .089830000000, -2.197174576248, -2.245383782640, -.000082867431]
+  global wp2_q=[-1.198288350832712, -1.745790282681913, 2.1403766970992493, -1.9644478030665287, -1.568725034208267, -1.2169705083721167]
+  global wp3_p=p[-.239619971854, .312150055008, .089820512264, -2.197187353627, -2.245407295329, -.000068023259]
+  global wp3_q=[-1.2638457457171839, -1.791743894616598, 2.1757476965533655, -1.9538399181761683, -1.5686891714679163, -1.2825701872455042]
+  global wp4_p=p[-.239615223595, .387698024305, .089842424466, -2.197189750443, -2.245329463655, -.000134272728]
+  global wp4_q=[-1.3159497419940394, -1.6261068783202113, 2.0368974844561976, -1.9806958637633265, -1.5688212553607386, -1.3345349470721644]
+  $ 1 "BeforeStart"
+  $ 2 "target_pose≔wp1_q"
+  global target_pose=wp1_q
+  $ 3 "counter≔0"
+  global counter=0
+  $ 4 "job_var≔0"
+  global job_var=0
+  $ 5 "comp≔10"
+  global comp=10
+  $ 6 "wp_list≔[wp1,wp2,wp3,wp4]"
+  global wp_list=[wp1_p,wp2_p,wp3_p,wp4_p]
+  $ 7 "If  False "
+  if (  False  ):
+    $ 8 "MoveL"
+    $ 9 "wp1" "breakAfter"
+    movel(wp1_p, a=1.2, v=0.25)
+    $ 10 "wp2" "breakAfter"
+    movel(wp2_p, a=1.2, v=0.25)
+    $ 11 "wp3" "breakAfter"
+    movel(wp3_p, a=1.2, v=0.25)
+    $ 12 "wp4" "breakAfter"
+    movel(wp4_p, a=1.2, v=0.25)
+  end
+  $ 15 "u49828u47112u46300_1"
+  thread u49828u47112u46300_1():
+    while (True):
+      $ 16 "If counter<1 and analog_in[0]<5"
+      if (counter<1  and  get_standard_analog_in(0)<5):
+        $ 17 "cp≔get_actual_tcp_pose()"
+        global cp= get_actual_tcp_pose ()
+        $ 18 "job_w≔wp1"
+        global job_w=wp1_p
+        $ 19 "get_sensor≔((analog_in[0]-0.82)*2)/1000+(cp[2]-job_w[2])"
+        global get_sensor=((get_standard_analog_in(0)-0.82)*2)/1000+(cp[2]-job_w[2])
+        $ 20 "target_pose≔get_inverse_kin(pose_add(interpolate_pose(wp_list[job_var], wp_list[job_var+1], counter),p[0,0,get_sensor,0,0,0]))"
+        global target_pose= get_inverse_kin ( pose_add ( interpolate_pose (wp_list[job_var], wp_list[job_var+1], counter),p[0,0,get_sensor,0,0,0]))
+        $ 21 "counter≔counter+0.001"
+        global counter=counter+0.001
+        $ 22 "기다림: 0.01"
+        sleep(0.01)
+      else:
+        $ 23 "ElseIf analog_in[0]>5"
+        if (get_standard_analog_in(0)>5):
+          $ 24 "팝업: err ai > 5v"
+          popup("err ai > 5v", "메시지", False, False, blocking=True)
+        else:
+          $ 25 "Else" "noBreak"
+          $ 26 "counter≔0"
+          global counter=0
+          $ 27 "If job_var<2"
+          if (job_var<2):
+            $ 28 "job_var≔job_var+1"
+            global job_var=job_var+1
+          else:
+            $ 29 "Else" "noBreak"
+            $ 30 "Halt"
+            halt
+          end
+        end
+      end
+    end
+  end
+  threadId_u49828u47112u46300_1 = run u49828u47112u46300_1()
+  while (True):
+    $ 13 "로봇 프로그램"
+    $ 14 "servoj(target_pose,0,0,0.01,0.1,300)"
+    servoj(target_pose,0,0,0.01,0.1,300)
+  end
+end

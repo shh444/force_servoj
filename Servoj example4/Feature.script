@@ -1,0 +1,80 @@
+Dummy_num = 0
+Dummy_Joint =p[0,0,0,0,0,0]
+Sensor_In = [Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num,Dummy_num]
+Jt_Pose = [Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint,Dummy_Joint]
+
+def feature_offset(fun_pose,fun_offset,fun_plane=p[0,0,0,0,0,0]):
+  fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+  fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+  fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+  fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+  fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+  fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+  fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+  fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+  result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+  return result_cal
+end
+
+def get_feature_pose(fun_pose,fun_plane=p[0,0,0,0,0,0]):
+  fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+  return fun_p_feature
+end
+
+def feature_tool_offset(fun_pose,fun_offset):
+  fun_pose_p = p[fun_pose[0],fun_pose[1],fun_pose[2],0,0,0]
+  fun_pose_rot = p[0,0,0,fun_pose[3],fun_pose[4],fun_pose[5]]
+  fun_plane = pose_trans((fun_pose_rot),fun_pose_p)
+  fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+  fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+  fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+  fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+  fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+  fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+  fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+  fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+  result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+  return result_cal
+end
+
+def frame_base2tool(frame_wp):
+  pose_rotvec = p[0,0,0,frame_wp[3],frame_wp[4],frame_wp[5]]
+  pose_p_base = p[frame_wp[0],frame_wp[1],frame_wp[2],0,0,0]
+  p_tool=pose_trans(pose_inv(pose_rotvec),pose_p_base)
+  return p_tool
+end
+
+def tool_move(x_mm,y_mm,z_mm,rx,ry,rz):
+  get_cp=get_actual_tcp_pose()
+  target_pose = feature_tool_offset(get_cp,p[x_mm/1000,y_mm/1000,z_mm/1000,d2r(rx),d2r(ry),d2r(rz)])
+  servoj(get_inverse_kin(target_pose),0,0,0.02,0.15,200)
+end
+
+def base_move(x_mm,y_mm,z_mm,rx,ry,rz):
+  get_cp=get_actual_tcp_pose()
+  target_pose = feature_offset(get_cp,p[x_mm/1000,y_mm/1000,z_mm/1000,d2r(rx),d2r(ry),d2r(rz)])
+  servoj(get_inverse_kin(target_pose),0,0,0.02,0.15,200)
+end
+
+def joint_add(fun_pose,fun_offset):
+  fun_j_pose = get_inverse_kin(fun_pose)
+  cont_var=0
+  while(cont_var<6):
+    fun_j_pose[cont_var] = fun_j_pose[cont_var] +fun_offset[cont_var]
+    cont_var = cont_var +1
+  end
+  return fun_j_pose
+end
+
+def joint_cal(fun_pose,finish_var):
+  fun_j_pose = get_inverse_kin(fun_pose)
+  org_FJ = fun_j_pose[5]
+  te_deg = 360/finish_var
+  cont_var=0
+  while(cont_var<finish_var+1):
+    fun_j_pose[5] = org_FJ + d2r(te_deg*(cont_var+1))
+    Jt_Pose[cont_var] = get_forward_kin(fun_j_pose)
+    Jt_Pose[cont_var] = pose_trans(Jt_Pose[cont_var],p[Sensor_In[cont_var]/10,0,0,0,0,0])
+    cont_var = cont_var +1
+  end
+end

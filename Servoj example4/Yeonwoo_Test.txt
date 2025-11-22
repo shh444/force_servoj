@@ -1,0 +1,38 @@
+ Program
+   BeforeStart
+     Script: Feature.script
+     count_var≔9999
+     count_sensor≔0
+     event_trigger≔ False 
+     tolerlance_t≔0.05
+   Robot Program
+     MoveJ
+       Waypoint_1
+     offest_val≔[0,0,0,0,0,d2r(360)]
+     target_pos≔joint_add(Waypoint_1,offest_val)
+     cal_trigger≔0
+     timer_1: Start
+     Loop count_var>tolerlance_t
+       event_trigger≔ True 
+       servoj( target_pos,0,0,0.04,0.1,300)
+       count_var≔pose_dist(get_forward_kin(get_target_joint_positions()),get_forward_kin(target_pos))
+     timer_1: Stop
+     event_trigger≔ False 
+     cal_finish≔count_sensor
+     count_sensor≔0
+     count_var≔9999
+     MoveJ
+       Waypoint_2
+     joint_cal(Waypoint_2,cal_finish)
+     timer_2: Start
+     Loop (count_sensor<cal_finish+1) and (count_var>tolerlance_t)
+       servoj( get_inverse_kin(Jt_Pose[count_sensor]),0,0,0.04,0.1,300)
+       If count_sensor<cal_finish
+         count_var≔pose_dist(get_forward_kin(get_target_joint_positions()),get_forward_kin(target_pos))
+       Else
+         count_sensor≔count_sensor+1
+     timer_2: Stop
+   Event event_trigger
+     Sensor_In[count_sensor] = analog_in[0]
+     count_sensor≔count_sensor+1
+     Wait: 0.04

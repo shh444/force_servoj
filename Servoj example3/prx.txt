@@ -1,0 +1,32 @@
+ 프로그램
+   BeforeStart
+     target_pose≔wp1_q
+     counter≔0
+     job_var≔0
+     comp≔10
+     wp_list≔[wp1,wp2,wp3,wp4]
+     If  False 
+       MoveL
+         wp1
+         wp2
+         wp3
+         wp4
+   로봇 프로그램
+     servoj(target_pose,0,0,0.01,0.1,300)
+   스레드_1
+     If counter<1 and analog_in[0]<5
+       cp≔get_actual_tcp_pose()
+       job_w≔wp1
+       get_sensor≔((analog_in[0]-0.82)*2)/1000+(cp[2]-job_w[2])
+       target_pose≔get_inverse_kin(pose_add(interpolate_pose(wp_list[job_var], wp_list[job_var+1], counter),p[0,0,get_sensor,0,0,0]))
+       counter≔counter+0.001
+       기다림: 0.01
+     ElseIf analog_in[0]>5
+       팝업: err ai > 5v
+     Else
+       counter≔0
+       If job_var<2
+         job_var≔job_var+1
+       Else
+         Halt
+     'target_pose≔get_inverse_kin(pose_add(wp2, p[0,0,get_sensor,0,0,0]),wp2_q)'

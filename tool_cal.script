@@ -1,0 +1,17 @@
+def tool_cal(cal_pos,cal_x_mm,cal_y_mm,cal_z_mm,cal_rx,cal_ry):
+  cal_x_mm=cal_x_mm/1000
+  cal_y_mm=cal_y_mm/1000
+  cal_z_mm=cal_z_mm/1000
+
+  cal_pos_tool= pose_trans (cal_pos, p[cal_x_mm,cal_y_mm,cal_z_mm,cal_rx,cal_ry,0])
+
+  cal_result= pose_sub (cal_pos_tool, cal_pos)
+  return cal_result
+end
+
+def tool_move(x_mm,y_mm,z_mm,rx,ry,rz):
+  get_cp = get_actual_tcp_pose()
+  get_result=tool_cal(get_cp,x,y,z,rx,ry)
+  get_target_pos = pose_add (get_cp, get_result)
+  servoj( get_inverse_kin (get_target_pos),0,0,0.02,0.1,300)
+end
